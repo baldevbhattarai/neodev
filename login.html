@@ -15,7 +15,7 @@
 <script>
 const p = new URLSearchParams({
   client_key: "sbaw2if3ubw8qrn09y",
-  scope: new URLSearchParams(location.search).get("scope") || "user.info.basic,video.upload,video.publish",
+  scope: new URLSearchParams(location.search).get("scope") || "user.info.basic,video.upload",
   response_type: "code",
   redirect_uri: "https://baldevbhattarai.github.io/neodev/tiktok-callback.html",
   state: Math.random().toString(36).slice(2)
