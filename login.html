@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NeoDev Publisher – TikTok sign-in</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Sign in with TikTok</h1>
+<p><a id="go" href="#"><button>Continue to TikTok</button></a></p>
+</main>
+<script>
+const p = new URLSearchParams({
+  client_key: "sbaw2if3ubw8qrn09y",
+  scope: "user.info.basic,video.upload,video.publish",
+  response_type: "code",
+  redirect_uri: "https://baldevbhattarai.github.io/neodev/tiktok-callback.html",
+  state: Math.random().toString(36).slice(2)
+});
+document.getElementById("go").href = "https://www.tiktok.com/v2/auth/authorize/?" + p;
+</script>
+</body>
+</html>
