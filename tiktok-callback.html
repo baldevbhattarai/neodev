@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NeoDev Publisher – TikTok sign-in</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>TikTok sign-in</h1>
+<p id="msg">Waiting for TikTok…</p>
+<textarea id="code" readonly rows="4" hidden></textarea>
+<button id="copy" hidden>Copy code</button>
+</main>
+<script>
+const q = new URLSearchParams(location.search);
+const msg = document.getElementById("msg"), box = document.getElementById("code"), btn = document.getElementById("copy");
+if (q.get("code")) {
+  msg.textContent = "Signed in. Copy this code back to NeoDev Publisher (it expires in a few minutes):";
+  box.value = q.get("code"); box.hidden = false; btn.hidden = false;
+  btn.onclick = () => navigator.clipboard.writeText(box.value).then(() => btn.textContent = "Copied");
+} else if (q.get("error")) {
+  msg.textContent = "TikTok returned an error: " + q.get("error") + " " + (q.get("error_description") || "");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+body { font-family: system-ui, sans-serif; background: #fafafa; color: #222; margin: 0; }
+main { max-width: 680px; margin: 0 auto; padding: 32px 20px; line-height: 1.6; }
+h1 { margin-top: 0; }
+a { color: #0b63c4; }
+textarea { width: 100%; font-family: monospace; }
+button { margin-top: 8px; padding: 8px 16px; }
